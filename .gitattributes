@@ -1,0 +1,14 @@
+# 统一换行符处理：仓库内一律 LF，检出时由 Git 按平台处理，避免 CRLF/LF 混用。
+* text=auto
+
+*.py     text
+*.md     text
+*.json   text
+*.jsonl  text
+*.txt    text
+*.yml    text
+*.yaml   text
+
+*.png    binary
+*.jpg    binary
+*.pdf    binary

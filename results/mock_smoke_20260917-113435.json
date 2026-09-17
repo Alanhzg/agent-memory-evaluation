@@ -1,0 +1,421 @@
+{
+  "experiment_name": "mock_smoke",
+  "experiment_time": "2026-09-17T11:34:35+08:00",
+  "run_command": "python main.py --config configs/mock_smoke.json",
+  "config_file": "D:\\agent-memory-evaluation\\configs\\mock_smoke.json",
+  "project_name": "mock",
+  "project_version": "1.0.0",
+  "deployment_mode": "in_process",
+  "dataset_name": "sample_toy",
+  "dataset_version": "v1-2026-09-17",
+  "llm_model": null,
+  "embedding_model": null,
+  "temperature": null,
+  "prompt_version": null,
+  "seed": 20260917,
+  "concurrency": 1,
+  "top_k": 3,
+  "warmup_runs": 3,
+  "repeats": 20,
+  "write_count": 6,
+  "query_count": 5,
+  "hit_rate_at_k": 1.0,
+  "recall_at_k": 0.9,
+  "precision_at_k": 0.3333333333333333,
+  "mrr": 1.0,
+  "answer_accuracy": null,
+  "f1": null,
+  "nDCG": null,
+  "llm_judge_score": null,
+  "write_latency_p50": 0.013899989426136017,
+  "write_latency_p95": 0.19447499653324485,
+  "write_latency_p99": 0.2412150031886995,
+  "write_latency_mean": 0.05328333160529534,
+  "write_latency_stdev": 0.08933878506566424,
+  "search_latency_p50": 0.011500029359012842,
+  "search_latency_p95": 0.018045018077827983,
+  "search_latency_p99": 0.029443991370499155,
+  "search_latency_mean": 0.012262000236660242,
+  "search_latency_stdev": 0.005161022875574501,
+  "storage_size": 775,
+  "token_usage": null,
+  "estimated_cost": null,
+  "hardware": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "cpu_count_logical": 16,
+    "total_ram_bytes": 16558063616,
+    "gpu": null,
+    "python_version": "3.12.14"
+  },
+  "notes": [
+    "mock 适配器闭环验证：用于确认写入/检索/指标/延迟/落盘管线可用；结果不得与任何真实记忆系统比较。",
+    "llm_model / embedding_model / temperature / prompt_version 均为 null：本次未使用任何 LLM 或 embedding。",
+    "answer_accuracy / f1 / nDCG / llm_judge_score 为 null：端到端指标尚未实现，不用 0 占位。",
+    "token_usage / estimated_cost 为 null：mock 适配器无模型调用。"
+  ],
+  "capabilities": {
+    "add": "supported",
+    "search": "supported",
+    "update": "supported",
+    "delete": "supported",
+    "clear": "supported",
+    "storage_metrics": "supported",
+    "time_awareness": "not_supported",
+    "conflict_handling": "not_supported",
+    "multi_hop": "not_supported",
+    "offline_run": "supported",
+    "cloud_edge_sync": "not_supported"
+  },
+  "measurement_conventions": {
+    "latency_unit": "ms",
+    "latency_source": "time.perf_counter() 壁钟时间，含调用开销",
+    "warmup": "正式测量前对独立用户 __warmup__ 执行 3 轮写入+检索后清空",
+    "percentile_method": "线性插值（与 numpy.percentile 默认口径一致）",
+    "precision_at_k_denominator": "固定为配置的 top_k",
+    "search_repeats": 20
+  },
+  "write_operations": [
+    {
+      "dataset_memory_id": "s1-01",
+      "adapter_memory_id": "mock-u1-0000",
+      "user_id": "u1",
+      "latency_ms": 0.25290000485256314
+    },
+    {
+      "dataset_memory_id": "s1-02",
+      "adapter_memory_id": "mock-u1-0001",
+      "user_id": "u1",
+      "latency_ms": 0.015700003132224083
+    },
+    {
+      "dataset_memory_id": "s2-01",
+      "adapter_memory_id": "mock-u1-0002",
+      "user_id": "u1",
+      "latency_ms": 0.019199971575289965
+    },
+    {
+      "dataset_memory_id": "s2-02",
+      "adapter_memory_id": "mock-u1-0003",
+      "user_id": "u1",
+      "latency_ms": 0.01209997572004795
+    },
+    {
+      "dataset_memory_id": "s3-01",
+      "adapter_memory_id": "mock-u1-0004",
+      "user_id": "u1",
+      "latency_ms": 0.011800031643360853
+    },
+    {
+      "dataset_memory_id": "s3-02",
+      "adapter_memory_id": "mock-u2-0000",
+      "user_id": "u2",
+      "latency_ms": 0.008000002708286047
+    }
+  ],
+  "samples": [
+    {
+      "query_id": "q1",
+      "user_id": "u1",
+      "query": "林舟是做什么工作的？",
+      "top_k": 3,
+      "expected_memory_ids": [
+        "s1-01"
+      ],
+      "expected_adapter_ids": [
+        "mock-u1-0000"
+      ],
+      "retrieved_count": 1,
+      "retrieved": [
+        {
+          "memory_id": "mock-u1-0000",
+          "score": 0.11538461538461539,
+          "is_gold": true,
+          "content_preview": "我叫林舟，是一名嵌入式软件工程师，目前在上海工作。"
+        }
+      ],
+      "latency_ms_runs": [
+        0.020799983758479357,
+        0.014999997802078724,
+        0.012000033166259527,
+        0.01109996810555458,
+        0.011400028597563505,
+        0.010999967344105244,
+        0.010600022505968809,
+        0.010499963536858559,
+        0.010600022505968809,
+        0.010500021744519472,
+        0.010399962775409222,
+        0.010400020983070135,
+        0.010399962775409222,
+        0.010400020983070135,
+        0.010200019460171461,
+        0.010299962013959885,
+        0.010200019460171461,
+        0.010300020221620798,
+        0.010199961252510548,
+        0.010200019460171461
+      ],
+      "latency_ms_p50": 0.010449992259964347,
+      "error": null,
+      "hit": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "q2",
+      "user_id": "u1",
+      "query": "我在饮食上需要注意花生过敏的问题吗？",
+      "top_k": 3,
+      "expected_memory_ids": [
+        "s1-02"
+      ],
+      "expected_adapter_ids": [
+        "mock-u1-0001"
+      ],
+      "retrieved_count": 2,
+      "retrieved": [
+        {
+          "memory_id": "mock-u1-0001",
+          "score": 0.19230769230769232,
+          "is_gold": true,
+          "content_preview": "我对花生过敏，点餐的时候一定要注意。"
+        },
+        {
+          "memory_id": "mock-u1-0002",
+          "score": 0.022222222222222223,
+          "is_gold": false,
+          "content_preview": "我最近在做一个边缘端智能体的项目，需要把记忆模块跑在低功耗设备上。"
+        }
+      ],
+      "latency_ms_runs": [
+        0.022299995180219412,
+        0.017600017599761486,
+        0.01580000389367342,
+        0.015600002370774746,
+        0.015400000847876072,
+        0.015300000086426735,
+        0.015500001609325409,
+        0.015300000086426735,
+        0.015300000086426735,
+        0.015400000847876072,
+        0.015400000847876072,
+        0.015400000847876072,
+        0.015099998563528061,
+        0.015099998563528061,
+        0.015400000847876072,
+        0.015500001609325409,
+        0.015199999324977398,
+        0.015199999324977398,
+        0.015099998563528061,
+        0.015199999324977398
+      ],
+      "latency_ms_p50": 0.015400000847876072,
+      "error": null,
+      "hit": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "q3",
+      "user_id": "u1",
+      "query": "边缘端智能体的记忆模块跑在什么设备上？",
+      "top_k": 3,
+      "expected_memory_ids": [
+        "s2-01",
+        "s2-02"
+      ],
+      "expected_adapter_ids": [
+        "mock-u1-0002",
+        "mock-u1-0003"
+      ],
+      "retrieved_count": 1,
+      "retrieved": [
+        {
+          "memory_id": "mock-u1-0002",
+          "score": 0.38235294117647056,
+          "is_gold": true,
+          "content_preview": "我最近在做一个边缘端智能体的项目，需要把记忆模块跑在低功耗设备上。"
+        }
+      ],
+      "latency_ms_runs": [
+        0.029399991035461426,
+        0.033800024539232254,
+        0.021499989088624716,
+        0.017499958630651236,
+        0.01680001150816679,
+        0.017000013031065464,
+        0.015900004655122757,
+        0.015400000847876072,
+        0.015400000847876072,
+        0.015199999324977398,
+        0.015099998563528061,
+        0.015300000086426735,
+        0.014999997802078724,
+        0.015300000086426735,
+        0.015199999324977398,
+        0.015099998563528061,
+        0.015099998563528061,
+        0.015600002370774746,
+        0.015300000086426735,
+        0.015099998563528061
+      ],
+      "latency_ms_p50": 0.015350000467151403,
+      "error": null,
+      "hit": 1.0,
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "q4",
+      "user_id": "u1",
+      "query": "我从上海搬到杭州了吗？",
+      "top_k": 3,
+      "expected_memory_ids": [
+        "s3-01"
+      ],
+      "expected_adapter_ids": [
+        "mock-u1-0004"
+      ],
+      "retrieved_count": 2,
+      "retrieved": [
+        {
+          "memory_id": "mock-u1-0004",
+          "score": 0.13043478260869565,
+          "is_gold": true,
+          "content_preview": "我上周搬到了杭州，上海的房子已经退租了。"
+        },
+        {
+          "memory_id": "mock-u1-0000",
+          "score": 0.034482758620689655,
+          "is_gold": false,
+          "content_preview": "我叫林舟，是一名嵌入式软件工程师，目前在上海工作。"
+        }
+      ],
+      "latency_ms_runs": [
+        0.017900019884109497,
+        0.012899981811642647,
+        0.012499978765845299,
+        0.012000033166259527,
+        0.011599971912801266,
+        0.011500029359012842,
+        0.011599971912801266,
+        0.011400028597563505,
+        0.011399970389902592,
+        0.011400028597563505,
+        0.011299969628453255,
+        0.011500029359012842,
+        0.011399970389902592,
+        0.011500029359012842,
+        0.011400028597563505,
+        0.011499971151351929,
+        0.011300027836114168,
+        0.011499971151351929,
+        0.011500029359012842,
+        0.011499971151351929
+      ],
+      "latency_ms_p50": 0.011500000255182385,
+      "error": null,
+      "hit": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "q5",
+      "user_id": "u2",
+      "query": "What interface theme does the user prefer?",
+      "top_k": 3,
+      "expected_memory_ids": [
+        "s3-02"
+      ],
+      "expected_adapter_ids": [
+        "mock-u2-0000"
+      ],
+      "retrieved_count": 1,
+      "retrieved": [
+        {
+          "memory_id": "mock-u2-0000",
+          "score": 0.07142857142857142,
+          "is_gold": true,
+          "content_preview": "I prefer dark mode and I hate notification sounds."
+        }
+      ],
+      "latency_ms_runs": [
+        0.008200004231184721,
+        0.00589998671784997,
+        0.004900037311017513,
+        0.004599976819008589,
+        0.004499976057559252,
+        0.004500034265220165,
+        0.004399975296109915,
+        0.004600035026669502,
+        0.004599976819008589,
+        0.004499976057559252,
+        0.004500034265220165,
+        0.004599976819008589,
+        0.004399975296109915,
+        0.004400033503770828,
+        0.004399975296109915,
+        0.004400033503770828,
+        0.004399975296109915,
+        0.004500034265220165,
+        0.004400033503770828,
+        0.004299974534660578
+      ],
+      "latency_ms_p50": 0.0045000051613897085,
+      "error": null,
+      "hit": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0
+    }
+  ],
+  "failed_samples": [],
+  "errors": [],
+  "error_log": "无",
+  "version_info": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "adapter": {
+      "name": "mock",
+      "version": "1.0.0",
+      "deployment_mode": "in_process",
+      "capabilities": {
+        "add": "supported",
+        "search": "supported",
+        "update": "supported",
+        "delete": "supported",
+        "clear": "supported",
+        "storage_metrics": "supported",
+        "time_awareness": "not_supported",
+        "conflict_handling": "not_supported",
+        "multi_hop": "not_supported",
+        "offline_run": "supported",
+        "cloud_edge_sync": "not_supported"
+      }
+    }
+  },
+  "config_snapshot": {
+    "experiment_name": "mock_smoke",
+    "adapter": "mock",
+    "dataset_dir": "datasets/sample_toy",
+    "dataset_name": "sample_toy",
+    "dataset_version": "v1-2026-09-17",
+    "top_k": 3,
+    "warmup_runs": 3,
+    "repeats": 20,
+    "seed": 20260917,
+    "results_dir": "results",
+    "run_command": "python main.py --config configs/mock_smoke.json",
+    "notes": "mock 适配器闭环验证：用于确认写入/检索/指标/延迟/落盘管线可用；结果不得与任何真实记忆系统比较。",
+    "notes_list": [
+      "llm_model / embedding_model / temperature / prompt_version 均为 null：本次未使用任何 LLM 或 embedding。",
+      "answer_accuracy / f1 / nDCG / llm_judge_score 为 null：端到端指标尚未实现，不用 0 占位。",
+      "token_usage / estimated_cost 为 null：mock 适配器无模型调用。"
+    ]
+  }
+}

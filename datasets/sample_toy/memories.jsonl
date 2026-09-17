@@ -1,0 +1,6 @@
+{"memory_id": "s1-01", "user_id": "u1", "messages": [{"role": "user", "content": "我叫林舟，是一名嵌入式软件工程师，目前在上海工作。"}]}
+{"memory_id": "s1-02", "user_id": "u1", "messages": [{"role": "user", "content": "我对花生过敏，点餐的时候一定要注意。"}]}
+{"memory_id": "s2-01", "user_id": "u1", "messages": [{"role": "user", "content": "我最近在做一个边缘端智能体的项目，需要把记忆模块跑在低功耗设备上。"}]}
+{"memory_id": "s2-02", "user_id": "u1", "messages": [{"role": "user", "content": "我之前用过树莓派 4B 做原型，内存只有 4GB。"}]}
+{"memory_id": "s3-01", "user_id": "u1", "messages": [{"role": "user", "content": "我上周搬到了杭州，上海的房子已经退租了。"}]}
+{"memory_id": "s3-02", "user_id": "u2", "messages": [{"role": "user", "content": "I prefer dark mode and I hate notification sounds."}]}

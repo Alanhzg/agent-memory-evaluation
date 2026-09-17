@@ -1,0 +1,5 @@
+{"query_id": "q1", "user_id": "u1", "query": "林舟是做什么工作的？", "expected_memory_ids": ["s1-01"]}
+{"query_id": "q2", "user_id": "u1", "query": "我在饮食上需要注意花生过敏的问题吗？", "expected_memory_ids": ["s1-02"]}
+{"query_id": "q3", "user_id": "u1", "query": "边缘端智能体的记忆模块跑在什么设备上？", "expected_memory_ids": ["s2-01", "s2-02"]}
+{"query_id": "q4", "user_id": "u1", "query": "我从上海搬到杭州了吗？", "expected_memory_ids": ["s3-01"]}
+{"query_id": "q5", "user_id": "u2", "query": "What interface theme does the user prefer?", "expected_memory_ids": ["s3-02"]}

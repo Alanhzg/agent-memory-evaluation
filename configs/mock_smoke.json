@@ -1,0 +1,19 @@
+{
+  "experiment_name": "mock_smoke",
+  "adapter": "mock",
+  "dataset_dir": "datasets/sample_toy",
+  "dataset_name": "sample_toy",
+  "dataset_version": "v1-2026-09-17",
+  "top_k": 3,
+  "warmup_runs": 3,
+  "repeats": 20,
+  "seed": 20260917,
+  "results_dir": "results",
+  "run_command": "python main.py --config configs/mock_smoke.json",
+  "notes": "mock 适配器闭环验证：用于确认写入/检索/指标/延迟/落盘管线可用；结果不得与任何真实记忆系统比较。",
+  "notes_list": [
+    "llm_model / embedding_model / temperature / prompt_version 均为 null：本次未使用任何 LLM 或 embedding。",
+    "answer_accuracy / f1 / nDCG / llm_judge_score 为 null：端到端指标尚未实现，不用 0 占位。",
+    "token_usage / estimated_cost 为 null：mock 适配器无模型调用。"
+  ]
+}

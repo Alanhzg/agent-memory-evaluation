@@ -1,0 +1,18 @@
+{
+  "dataset_name": "sample_toy",
+  "dataset_version": "v1-2026-09-17",
+  "source": "self_authored",
+  "dataset_dir": "datasets/sample_toy",
+  "purpose": "验证评测管线闭环（写入 → 检索 → 指标 → 延迟 → 落盘），不是 benchmark",
+  "num_memories": 6,
+  "num_queries": 5,
+  "num_users": 2,
+  "license": "本数据集由本项目自行编写，随本项目仓库发布，不含任何第三方数据",
+  "not_a_benchmark": true,
+  "caveats": [
+    "样本量极小（6 条记忆 / 5 条查询），任何指标都不具备统计意义。",
+    "查询措辞刻意保留了与目标记忆的词面重叠，因为 mock 适配器只做词元重叠匹配，不具备语义能力。",
+    "因此本数据集上的分数只能用于验证代码是否跑通，不能用于评价任何记忆系统的召回质量。",
+    "s1-01 与 s3-01 存在口径冲突（居住地由上海变为杭州），当前仅用于检索测试，冲突处理测试尚未实现。"
+  ]
+}
