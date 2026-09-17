@@ -6,7 +6,9 @@
 开发方针与约束见 [`agent_memory_evaluation_guidelines.md`](agent_memory_evaluation_guidelines.md)，
 本 README 中的一切结论均以其为准。
 
-当前阶段：**框架初始化完成，尚未接入任何记忆项目，尚未产生任何实验结果。**
+远端仓库：https://github.com/Alanhzg/agent-memory-evaluation （私有）
+
+当前阶段：**框架初始化完成、mock 适配器闭环已跑通；尚未接入任何真实记忆项目。**
 
 ---
 
@@ -19,6 +21,7 @@ agent-memory-evaluation/
 ├── requirements.txt                       # 依赖清单（当前无第三方依赖）
 ├── .env / .env.example                    # 本地密钥（.env 已被忽略，均为占位符）
 ├── .gitignore
+├── .gitattributes                         # 统一换行符（仓库内一律 LF）
 ├── .vscode/settings.json                  # 指定 .venv 为默认解释器
 ├── main.py                                # 入口：无参数打印启动信息；--config 跑实验
 ├── datasets/
@@ -49,6 +52,9 @@ agent-memory-evaluation/
 | uv | 0.12.15 |
 | Git | 2.54.0.windows.1 |
 | VSCode | 1.131.0 |
+| GitHub CLI | 2.101.0（`C:\Program Files\GitHub CLI\gh.exe`，已加入用户 PATH） |
+| GitHub 账号 | Alanhzg（凭据存于 gh keyring，token 范围 repo / read:org / gist） |
+| git 身份 | Alanhzg / 254925686+Alanhzg@users.noreply.github.com（全局已设置） |
 
 安装依赖的约定：**不预先安装所有记忆项目的依赖**，按接入顺序逐个添加；
 接入单个项目时优先使用独立的 `requirements-<project>.txt`，避免依赖冲突。
@@ -164,11 +170,16 @@ hit_rate / recall / precision / MRR / storage_size 与逐条检索结果**完全
    → 处理：项目统一使用 `.venv/Scripts/python.exe`，其内置 pip 25.0.1 正常。
 2. **PATH 中的 `C:\Users\ghz\AppData\Local\Microsoft\WindowsApps\python.exe`**
    为 Microsoft Store 占位程序，`--version` 无输出，**不可作为项目解释器**。
-3. **尚未初始化 Git 仓库**：`.gitignore` 已就绪，但未执行 `git init`。
-   → 待确认：是否需要初始化仓库并做首次提交？
-4. **`.env` 中变量均为占位符，未填写任何真实密钥**；接入真实项目时再补。
-5. **mock 闭环的结果不构成任何项目评测结论**（见第五节），不得用于对外比较。
-6. 结果 JSON 中的 `samples[].content_preview` 截断到 120 字符，只用于人工排查，
+3. **到 github.com 的网络不稳定**：实测每 5 次 HTTPS 连接只有约 2 次成功，
+   且解析域名与固定 IP（亚洲 / 美国）表现一致——TCP 能连上、TLS 能握手，
+   但传输会被随机掐断。
+   → 处理：`gh` / `git push` / `git clone` 一律套重试循环；OAuth 登录改用自控
+   设备流并对每个请求重试（gh 自带的 `--web` 流程在 token 交换那一步会直接失败）。
+4. 本仓库已初始化 Git 并推送到远端（见文首链接）；`.env` / `.venv` / `__pycache__`
+   均已被忽略，未进入版本库。
+5. **`.env` 中变量均为占位符，未填写任何真实密钥**；接入真实项目时再补。
+6. **mock 闭环的结果不构成任何项目评测结论**（见第五节），不得用于对外比较。
+7. 结果 JSON 中的 `samples[].content_preview` 截断到 120 字符，只用于人工排查，
    不用于自动评分——自动评分必须用完整内容。
 
 ---
